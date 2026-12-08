@@ -10,6 +10,7 @@ final class UserDefaultsKeyTests: XCTestCase {
         XCTAssertEqual(UserDefaults.Key.candidatePanelType.rawValue, "CandidatePanelType")
         XCTAssertEqual(UserDefaults.Key.commitNewLineOnEnter.rawValue, "CommitNewLineOnEnter")
         XCTAssertEqual(UserDefaults.Key.suggestionDelayMs.rawValue, "SuggestionDelayMs")
+        XCTAssertEqual(UserDefaults.Key.tabCyclesSuggestions.rawValue, "TabCyclesSuggestions")
     }
 
     func testTypedAccessors() {

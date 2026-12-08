@@ -7,6 +7,7 @@ extension UserDefaults {
         case commitNewLineOnEnter = "CommitNewLineOnEnter"
         case useCustomCandidatePanel = "UseCustomCandidatePanel"
         case suggestionDelayMs = "SuggestionDelayMs"
+        case tabCyclesSuggestions = "TabCyclesSuggestions"
     }
 
     func bool(for key: Key) -> Bool { bool(forKey: key.rawValue) }

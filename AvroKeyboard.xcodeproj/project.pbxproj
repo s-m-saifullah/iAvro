@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		AA00000100000001AABB0110 /* Debouncer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000200000001AABB0110 /* Debouncer.swift */; };
 		BB00000100000001CCDD0110 /* DebouncerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000100000001CCDD0111 /* DebouncerTests.swift */; };
+		AA00000100000001AABB0100 /* CandidateCycler.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000200000001AABB0100 /* CandidateCycler.swift */; };
+		BB00000100000001CCDD0100 /* CandidateCyclerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000100000001CCDD0101 /* CandidateCyclerTests.swift */; };
 		350CECE5159C45790009F0FE /* database.db3 in Resources */ = {isa = PBXBuildFile; fileRef = 350CECD9159C45790009F0FE /* database.db3 */; };
 		350CECE9159C45790009F0FE /* regex.json in Resources */ = {isa = PBXBuildFile; fileRef = 350CECE0159C45790009F0FE /* regex.json */; };
 		350CECF6159C5C5F0009F0FE /* libsqlite3.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 350CECF5159C5C5F0009F0FE /* libsqlite3.dylib */; };
@@ -66,6 +68,8 @@
 /* Begin PBXFileReference section */
 		AA00000200000001AABB0110 /* Debouncer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Debouncer.swift; sourceTree = "<group>"; };
 		BB00000100000001CCDD0111 /* DebouncerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebouncerTests.swift; sourceTree = "<group>"; };
+		AA00000200000001AABB0100 /* CandidateCycler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CandidateCycler.swift; sourceTree = "<group>"; };
+		BB00000100000001CCDD0101 /* CandidateCyclerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CandidateCyclerTests.swift; sourceTree = "<group>"; };
 		089C165DFE840E0CC02AAC07 /* English */ = {isa = PBXFileReference; fileEncoding = 10; lastKnownFileType = text.plist.strings; name = English; path = English.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		1058C7A1FEA54F0111CA2CBB /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = /System/Library/Frameworks/Cocoa.framework; sourceTree = "<absolute>"; };
 		29B97324FDCFA39411CA2CEA /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = /System/Library/Frameworks/AppKit.framework; sourceTree = "<absolute>"; };
@@ -248,6 +252,7 @@
 				AA00000200000001AABB0110 /* Debouncer.swift */,
 				AA00000200000001AABB000B /* CacheManager.swift */,
 				AA00000200000001AABB000C /* SuggestionEngine.swift */,
+				AA00000200000001AABB0100 /* CandidateCycler.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -284,6 +289,7 @@
 				BB00000100000001CCDD0071 /* PatternMatcherTests.swift */,
 				BB00000100000001CCDD0081 /* UserDefaultsKeyTests.swift */,
 				BB00000100000001CCDD0091 /* ParserStringBuildingTests.swift */,
+				BB00000100000001CCDD0101 /* CandidateCyclerTests.swift */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -410,6 +416,7 @@
 				AA00000100000001AABB0011 /* PreferencesView.swift in Sources */,
 				AA00000100000001AABB0012 /* CandidateView.swift in Sources */,
 				AA00000100000001AABB0010 /* UserDefaults+Keys.swift in Sources */,
+				AA00000100000001AABB0100 /* CandidateCycler.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -428,6 +435,7 @@
 				BB00000100000001CCDD0070 /* PatternMatcherTests.swift in Sources */,
 				BB00000100000001CCDD0080 /* UserDefaultsKeyTests.swift in Sources */,
 				BB00000100000001CCDD0090 /* ParserStringBuildingTests.swift in Sources */,
+				BB00000100000001CCDD0100 /* CandidateCyclerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

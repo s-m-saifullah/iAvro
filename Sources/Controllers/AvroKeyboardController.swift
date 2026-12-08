@@ -143,6 +143,10 @@ class AvroKeyboardController: IMKInputController, @unchecked Sendable {
                     }
                 }
             }
+
+            // The panel was just reloaded, so the highlight is on the remembered choice
+            // (or the first item). Don't leave a stale index from the previous word.
+            selectedCandidateIndex = max(prevSelected, 0)
             } // end IMK else
         } else {
             CandidatesPanel.shared.hide()
@@ -304,7 +308,34 @@ class AvroKeyboardController: IMKInputController, @unchecked Sendable {
     }
 
     @objc func insertTab(_ sender: Any?) {
+        // macOS delivers Shift+Tab as insertTab: (never insertBacktab:) to input methods,
+        // so read the Shift key state directly to choose the direction.
+        let shift = NSEvent.modifierFlags.contains(.shift)
+        if cycleCandidates(backwards: shift) { return }
         commitText("\t")
+    }
+
+    /// Tab / Shift+Tab selection cycling. Returns `false` (so the key keeps its
+    /// normal behavior) when the preference is off, the panel is hidden, or there
+    /// is only one suggestion.
+    private func cycleCandidates(backwards: Bool) -> Bool {
+        // With fewer than two suggestions there is nothing to cycle, so Tab keeps its normal
+        // behavior; check this before showing a delayed panel to avoid a pointless flash.
+        guard UserDefaults.standard.bool(for: .tabCyclesSuggestions),
+              currentCandidates.count > 1 else { return false }
+        // If "Delay Suggestion List" is still holding the panel back, show it now so Tab
+        // acts on a visible list instead of committing.
+        guard showPendingPanelNow() || CandidatesPanel.shared.isVisible else { return false }
+
+        let panel = CandidatesPanel.shared
+        let current = panel.useCustomPanel ? panel.selectedIndex : selectedCandidateIndex
+        guard let target = CandidateCycler.next(
+            from: current, count: currentCandidates.count, backwards: backwards
+        ) else { return false }
+
+        panel.cycle(from: current, to: target)
+        selectedCandidateIndex = target
+        return true
     }
 
     @objc func insertNewline(_ sender: Any?) {

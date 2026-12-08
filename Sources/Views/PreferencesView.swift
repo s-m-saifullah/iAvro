@@ -7,6 +7,7 @@ struct GeneralTab: View {
     @AppStorage("IncludeDictionary") private var includeDictionary = true
     @AppStorage("CommitNewLineOnEnter") private var commitNewLineOnEnter = false
     @AppStorage("SuggestionDelayMs") private var suggestionDelayMs = 0
+    @AppStorage("TabCyclesSuggestions") private var tabCyclesSuggestions = false
     @AppStorage("UseCustomCandidatePanel") private var useCustomCandidatePanel = false
 
     var body: some View {
@@ -28,6 +29,12 @@ struct GeneralTab: View {
 
             Toggle("Include Dictionary Suggestions", isOn: $includeDictionary)
             Toggle("Commit new line on Enter/Return", isOn: $commitNewLineOnEnter)
+            Toggle(isOn: $tabCyclesSuggestions) {
+                Text("Use Tab to cycle through suggestions")
+                Text("Shift+Tab goes back. With a single suggestion, Tab still commits it and inserts a tab.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
 
             Section {
                 Toggle(isOn: $useCustomCandidatePanel) {
