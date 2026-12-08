@@ -15,6 +15,12 @@ class AvroKeyboardController: IMKInputController, @unchecked Sendable {
     private var suffixStr: String = ""
     private var usedArrowKeys = false
 
+    /// Delays the suggestion panel while typing fast (see `updateCandidatesPanel`).
+    private let panelDebouncer = Debouncer()
+    /// Whether the panel has been shown for the current composition. Once it is up it
+    /// updates immediately; only its first appearance is delayed.
+    private var panelShown = false
+
     @objc override init!(server: IMKServer!, delegate: Any!, client inputClient: Any!) {
         super.init(server: server, delegate: delegate, client: inputClient)
         self.currentClient = inputClient as? (any IMKTextInput)
@@ -91,7 +97,16 @@ class AvroKeyboardController: IMKInputController, @unchecked Sendable {
         )
     }
 
-    private func updateCandidatesPanel() {
+    /// - Parameter immediately: skip the "Delay Suggestion List" wait (used when the wait is over).
+    private func updateCandidatesPanel(immediately: Bool = false) {
+        let delayMs = UserDefaults.standard.integer(for: .suggestionDelayMs)
+        if !currentCandidates.isEmpty, !immediately, delayMs > 0, !panelShown {
+            deferCandidatesPanel(afterMs: delayMs)
+            return
+        }
+        panelDebouncer.cancel()
+        panelShown = !currentCandidates.isEmpty
+
         if !currentCandidates.isEmpty {
             if CandidatesPanel.shared.useCustomPanel {
                 CandidatesPanel.shared.updateCandidates(currentCandidates)
@@ -132,6 +147,32 @@ class AvroKeyboardController: IMKInputController, @unchecked Sendable {
         } else {
             CandidatesPanel.shared.hide()
         }
+    }
+
+    /// Holds back the panel's first appearance until typing pauses.
+    ///
+    /// Only what is drawn is delayed. Space / Enter commit from state that showing the
+    /// panel normally sets up (the custom panel's selected item, or `selectedCandidateIndex`
+    /// for the system panel), so that state is brought up to date now; otherwise typing
+    /// `ami` and pressing Space quickly would commit a stale or missing suggestion.
+    private func deferCandidatesPanel(afterMs delayMs: Int) {
+        if CandidatesPanel.shared.useCustomPanel {
+            CandidatesPanel.shared.updateCandidates(currentCandidates)
+            if prevSelected > -1 {
+                CandidatesPanel.shared.selectCandidate(at: prevSelected)
+            }
+        } else {
+            selectedCandidateIndex = max(prevSelected, 0)
+        }
+        panelDebouncer.schedule(after: .milliseconds(delayMs)) { [weak self] in
+            self?.updateCandidatesPanel(immediately: true)
+        }
+    }
+
+    /// If the panel is still waiting out its delay, show it now. Returns `true` if it was.
+    /// Navigation keys call this so they act on a visible list instead of being ignored.
+    private func showPendingPanelNow() -> Bool {
+        panelDebouncer.flush()
     }
 
     // MARK: - IMK Candidate Callbacks (used when custom panel is off)
@@ -275,28 +316,28 @@ class AvroKeyboardController: IMKInputController, @unchecked Sendable {
     }
 
     @objc func moveUp(_ sender: Any?) {
-        if CandidatesPanel.shared.isVisible {
+        if showPendingPanelNow() || CandidatesPanel.shared.isVisible {
             usedArrowKeys = true
             CandidatesPanel.shared.moveUp(self)
         }
     }
 
     @objc func moveDown(_ sender: Any?) {
-        if CandidatesPanel.shared.isVisible {
+        if showPendingPanelNow() || CandidatesPanel.shared.isVisible {
             usedArrowKeys = true
             CandidatesPanel.shared.moveDown(self)
         }
     }
 
     @objc func moveLeft(_ sender: Any?) {
-        if CandidatesPanel.shared.isVisible {
+        if showPendingPanelNow() || CandidatesPanel.shared.isVisible {
             usedArrowKeys = true
             CandidatesPanel.shared.moveLeft(self)
         }
     }
 
     @objc func moveRight(_ sender: Any?) {
-        if CandidatesPanel.shared.isVisible {
+        if showPendingPanelNow() || CandidatesPanel.shared.isVisible {
             usedArrowKeys = true
             CandidatesPanel.shared.moveRight(self)
         }
@@ -305,6 +346,8 @@ class AvroKeyboardController: IMKInputController, @unchecked Sendable {
     @objc func cancelOperation(_ sender: Any?) {
         clearCompositionBuffer()
         currentCandidates.removeAll()
+        panelDebouncer.cancel()
+        panelShown = false
         CandidatesPanel.shared.hide()
     }
 

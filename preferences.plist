@@ -6,6 +6,8 @@
 	<integer>1</integer>
 	<key>CommitNewLineOnEnter</key>
 	<false/>
+	<key>SuggestionDelayMs</key>
+	<integer>0</integer>
 	<key>IncludeDictionary</key>
 	<true/>
 </dict>
