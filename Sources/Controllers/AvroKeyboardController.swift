@@ -128,6 +128,10 @@ class AvroKeyboardController: IMKInputController, @unchecked Sendable {
                     }
                 }
             }
+
+            // The panel was just reloaded, so the highlight is on the remembered choice
+            // (or the first item). Don't leave a stale index from the previous word.
+            selectedCandidateIndex = max(prevSelected, 0)
             } // end IMK else
         } else {
             CandidatesPanel.shared.hide()
@@ -263,7 +267,29 @@ class AvroKeyboardController: IMKInputController, @unchecked Sendable {
     }
 
     @objc func insertTab(_ sender: Any?) {
+        // macOS delivers Shift+Tab as insertTab: (never insertBacktab:) to input methods,
+        // so read the Shift key state directly to choose the direction.
+        let shift = NSEvent.modifierFlags.contains(.shift)
+        if cycleCandidates(backwards: shift) { return }
         commitText("\t")
+    }
+
+    /// Tab / Shift+Tab selection cycling. Returns `false` (so the key keeps its
+    /// normal behavior) when the preference is off, the panel is hidden, or there
+    /// is only one suggestion.
+    private func cycleCandidates(backwards: Bool) -> Bool {
+        guard UserDefaults.standard.bool(for: .tabCyclesSuggestions),
+              CandidatesPanel.shared.isVisible else { return false }
+
+        let panel = CandidatesPanel.shared
+        let current = panel.useCustomPanel ? panel.selectedIndex : selectedCandidateIndex
+        guard let target = CandidateCycler.next(
+            from: current, count: currentCandidates.count, backwards: backwards
+        ) else { return false }
+
+        panel.cycle(from: current, to: target)
+        selectedCandidateIndex = target
+        return true
     }
 
     @objc func insertNewline(_ sender: Any?) {
