@@ -6,6 +6,8 @@
 	<integer>1</integer>
 	<key>CommitNewLineOnEnter</key>
 	<false/>
+	<key>TabCyclesSuggestions</key>
+	<false/>
 	<key>IncludeDictionary</key>
 	<true/>
 </dict>

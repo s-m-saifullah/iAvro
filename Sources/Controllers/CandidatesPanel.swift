@@ -158,6 +158,41 @@ final class CandidatesPanel {
     func imkCandidateFrame() -> NSRect { imkCandidates?.candidateFrame() ?? .zero }
     func imkSetCandidateFrameTopLeft(_ point: NSPoint) { imkCandidates?.setCandidateFrameTopLeft(point) }
 
+    // MARK: - Cycling (Tab / Shift+Tab)
+
+    /// Index of the highlighted candidate in the custom panel.
+    var selectedIndex: Int { viewModel.selectedIndex }
+
+    /// Moves the highlight from `current` to `target`, which `CandidateCycler`
+    /// computed with wrap-around.
+    func cycle(from current: Int, to target: Int) {
+        if useCustomPanel {
+            selectCandidate(at: target)
+            return
+        }
+        // The system IMK panels step one item at a time and do not wrap.
+        if target == current + 1 {
+            imkStep(forward: true)
+        } else if target == current - 1 {
+            imkStep(forward: false)
+        } else {
+            // Wrapped around: reloading resets the highlight to the first item,
+            // then step down to the target.
+            imkUpdateCandidates()
+            for _ in 0..<target { imkStep(forward: true) }
+        }
+    }
+
+    private func imkStep(forward: Bool) {
+        let horizontal = panelType == kIMKSingleRowSteppingCandidatePanel
+        switch (horizontal, forward) {
+        case (true, true): imkCandidates?.moveRight(nil)
+        case (true, false): imkCandidates?.moveLeft(nil)
+        case (false, true): imkCandidates?.moveDown(nil)
+        case (false, false): imkCandidates?.moveUp(nil)
+        }
+    }
+
     // MARK: - Selection
 
     func selectCandidate(at index: Int) {
