@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AA00000100000001AABB0110 /* Debouncer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000200000001AABB0110 /* Debouncer.swift */; };
+		BB00000100000001CCDD0110 /* DebouncerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000100000001CCDD0111 /* DebouncerTests.swift */; };
 		AA00000100000001AABB0100 /* CandidateCycler.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000200000001AABB0100 /* CandidateCycler.swift */; };
 		BB00000100000001CCDD0100 /* CandidateCyclerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000100000001CCDD0101 /* CandidateCyclerTests.swift */; };
 		350CECE5159C45790009F0FE /* database.db3 in Resources */ = {isa = PBXBuildFile; fileRef = 350CECD9159C45790009F0FE /* database.db3 */; };
@@ -64,6 +66,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		AA00000200000001AABB0110 /* Debouncer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Debouncer.swift; sourceTree = "<group>"; };
+		BB00000100000001CCDD0111 /* DebouncerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebouncerTests.swift; sourceTree = "<group>"; };
 		AA00000200000001AABB0100 /* CandidateCycler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CandidateCycler.swift; sourceTree = "<group>"; };
 		BB00000100000001CCDD0101 /* CandidateCyclerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CandidateCyclerTests.swift; sourceTree = "<group>"; };
 		089C165DFE840E0CC02AAC07 /* English */ = {isa = PBXFileReference; fileEncoding = 10; lastKnownFileType = text.plist.strings; name = English; path = English.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -245,6 +249,7 @@
 			children = (
 				AA00000200000001AABB0009 /* Database.swift */,
 				AA00000200000001AABB000A /* AutoCorrect.swift */,
+				AA00000200000001AABB0110 /* Debouncer.swift */,
 				AA00000200000001AABB000B /* CacheManager.swift */,
 				AA00000200000001AABB000C /* SuggestionEngine.swift */,
 				AA00000200000001AABB0100 /* CandidateCycler.swift */,
@@ -273,6 +278,7 @@
 		BB00000100000001CCDD0003 /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				BB00000100000001CCDD0111 /* DebouncerTests.swift */,
 				BB00000100000001CCDD0001 /* LevenshteinTests.swift */,
 				BB00000100000001CCDD0011 /* UTF16RangeTests.swift */,
 				BB00000100000001CCDD0021 /* CommitCompositionTests.swift */,
@@ -402,6 +408,7 @@
 				AA00000100000001AABB0008 /* RegexParser.swift in Sources */,
 				AA00000100000001AABB0009 /* Database.swift in Sources */,
 				AA00000100000001AABB000A /* AutoCorrect.swift in Sources */,
+				AA00000100000001AABB0110 /* Debouncer.swift in Sources */,
 				AA00000100000001AABB000B /* CacheManager.swift in Sources */,
 				AA00000100000001AABB000C /* SuggestionEngine.swift in Sources */,
 				AA00000100000001AABB000D /* CandidatesPanel.swift in Sources */,
@@ -417,6 +424,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BB00000100000001CCDD0110 /* DebouncerTests.swift in Sources */,
 				BB00000100000001CCDD0002 /* LevenshteinTests.swift in Sources */,
 				BB00000100000001CCDD0010 /* UTF16RangeTests.swift in Sources */,
 				BB00000100000001CCDD0020 /* CommitCompositionTests.swift in Sources */,

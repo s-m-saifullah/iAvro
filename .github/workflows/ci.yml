@@ -1,5 +1,12 @@
 name: CI
 
+# NOTE: jobs run on macos-15-intel with Xcode 26 selected explicitly, because GitHub's
+# macOS arm64 pool (macos-latest) has been failing to hand out runners ("Due to capacity
+# constraints, jobs targeting macOS arm64 runners may experience longer queue times").
+# The project only compiles with Xcode 26 (the Swift 6 migration fails under Xcode 16),
+# and macos-15-intel defaults to Xcode 16.4, hence the selection step.
+# To go back: set `runs-on: macos-latest` and delete the "Select Xcode 26" steps.
+
 on:
   push:
     branches: [master, apple-silicon-release]
@@ -7,9 +14,17 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
+
+      - name: Select Xcode 26
+        run: |
+          X="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)"
+          if [ -z "$X" ]; then echo "No Xcode 26 found. Installed:"; ls -d /Applications/Xcode*; exit 1; fi
+          echo "Using $X"
+          echo "DEVELOPER_DIR=$X/Contents/Developer" >> "$GITHUB_ENV"
+          "$X/Contents/Developer/usr/bin/xcodebuild" -version
 
       - name: Build universal app (ad-hoc signed)
         run: ./scripts/build.sh
@@ -27,10 +42,19 @@ jobs:
   # Informational until the test target is confirmed to run headless on CI
   # (it uses the input-method executable as TEST_HOST). Remove continue-on-error once green.
   test:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
+
+      - name: Select Xcode 26
+        run: |
+          X="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)"
+          if [ -z "$X" ]; then echo "No Xcode 26 found. Installed:"; ls -d /Applications/Xcode*; exit 1; fi
+          echo "Using $X"
+          echo "DEVELOPER_DIR=$X/Contents/Developer" >> "$GITHUB_ENV"
+          "$X/Contents/Developer/usr/bin/xcodebuild" -version
+
       - name: Run unit tests
         run: |
           xcodebuild test \

@@ -6,6 +6,7 @@ struct GeneralTab: View {
     @AppStorage("CandidatePanelType") private var candidatePanelType = 1
     @AppStorage("IncludeDictionary") private var includeDictionary = true
     @AppStorage("CommitNewLineOnEnter") private var commitNewLineOnEnter = false
+    @AppStorage("SuggestionDelayMs") private var suggestionDelayMs = 0
     @AppStorage("TabCyclesSuggestions") private var tabCyclesSuggestions = false
     @AppStorage("UseCustomCandidatePanel") private var useCustomCandidatePanel = false
 
@@ -15,6 +16,16 @@ struct GeneralTab: View {
                 Text("Vertical").tag(1)
                 Text("Horizontal").tag(3)
             }
+
+            Picker("Delay Suggestion List:", selection: $suggestionDelayMs) {
+                Text("Off").tag(0)
+                Text("Short (150 ms)").tag(150)
+                Text("Medium (300 ms)").tag(300)
+                Text("Long (500 ms)").tag(500)
+            }
+            Text("When typing fast, wait until you pause before the list appears. Space and Enter still commit right away.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
 
             Toggle("Include Dictionary Suggestions", isOn: $includeDictionary)
             Toggle("Commit new line on Enter/Return", isOn: $commitNewLineOnEnter)
